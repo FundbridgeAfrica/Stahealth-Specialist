@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stahealth Specialist Hospital | Compassionate Family Care in Jos</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Poppins & Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom styles to inject the fonts */
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: #f8fafc; /* Tailwind gray-50 */
+        }
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(to right, #0d9488, #0f766e); /* Plain teal gradient */
+        }
+        .modal-overlay {
+            transition: opacity 0.3s ease-in-out;
+        }
+        /* Animation styles */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .scroll-animate.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="text-gray-700">
+
+    <!-- Header -->
+    <header id="header" class="bg-white shadow-md fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <svg class="w-8 h-8 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9V3m0 9a9 9 0 019-9m-9 9a9 9 0 00-9 9"></path></svg>
+                <h1 class="text-xl font-bold text-gray-800">Stahealth</h1>
+            </a>
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="#about" class="text-gray-600 hover:text-teal-600 transition">About Us</a>
+                <a href="#services" class="text-gray-600 hover:text-teal-600 transition">Services</a>
+                <a href="#doctors" class="text-gray-600 hover:text-teal-600 transition">Our Doctors</a>
+                <a href="#contact" class="text-gray-600 hover:text-teal-600 transition">Contact</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                 <button id="appointmentBtnHeader" class="hidden md:block bg-amber-500 text-white font-semibold px-5 py-2 rounded-lg hover:bg-amber-600 transition shadow-sm">Book Appointment</button>
+                 <button id="mobileMenuBtn" class="md:hidden p-2 rounded-md text-gray-700 hover:bg-gray-100">
+                     <svg id="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                     <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                 </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="md:hidden hidden bg-white border-t">
+            <a href="#about" class="block py-3 px-6 text-gray-600 hover:bg-gray-50">About Us</a>
+            <a href="#services" class="block py-3 px-6 text-gray-600 hover:bg-gray-50">Services</a>
+            <a href="#doctors" class="block py-3 px-6 text-gray-600 hover:bg-gray-50">Our Doctors</a>
+            <a href="#contact" class="block py-3 px-6 text-gray-600 hover:bg-gray-50">Contact</a>
+            <div class="p-4">
+                <button id="appointmentBtnMobile" class="w-full bg-amber-500 text-white font-semibold px-5 py-3 rounded-lg hover:bg-amber-600 transition shadow-sm">Book Appointment</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-16">
+        <!-- Hero Section -->
+        <section id="home" class="hero-gradient text-white py-24 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">Your Family's Health, Our Family's Priority.</h1>
+                <p class="text-lg md:text-xl max-w-3xl mx-auto mb-8 text-gray-200">
+                    Welcome to Stahealth Specialist Hospital, providing compassionate and comprehensive family medicine in the heart of Jos.
+                </p>
+                <div class="flex justify-center space-x-4">
+                    <button id="appointmentBtnHero" class="bg-amber-500 text-white font-bold px-8 py-3 rounded-lg hover:bg-amber-600 transition-transform duration-300 ease-in-out transform hover:scale-105">
+                        Book an Appointment
+                    </button>
+                    <a href="#services" class="bg-transparent border-2 border-white text-white font-bold px-8 py-3 rounded-lg hover:bg-white hover:text-teal-600 transition-all duration-300">
+                        Our Services
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Bar/Features -->
+        <section class="bg-gray-50 py-16 scroll-animate">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                    <div class="p-6">
+                        <div class="flex justify-center items-center mb-4">
+                             <i data-lucide="heart-pulse" class="w-12 h-12 text-teal-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Patient-Centered Care</h3>
+                        <p>Your well-being is at the core of everything we do. We listen, we care, and we partner with you on your health journey.</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-center items-center mb-4">
+                            <i data-lucide="users" class="w-12 h-12 text-teal-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Experienced Specialists</h3>
+                        <p>Our team of dedicated family medicine doctors brings years of experience and expertise to provide the best possible care.</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-center items-center mb-4">
+                            <i data-lucide="building" class="w-12 h-12 text-teal-600"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Modern & Welcoming Clinic</h3>
+                        <p>We provide care in a clean, modern, and comfortable environment designed to make you feel at ease.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- About Us Section -->
+        <section id="about" class="py-20 bg-white scroll-animate">
+            <div class="container mx-auto px-6">
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <!-- IMPORTANT: Replace this placeholder with an actual photo of the hospital or staff -->
+                        <img src="https://placehold.co/600x400/14b8a6/ffffff" alt="Stahealth Hospital Team" class="rounded-lg shadow-xl">
+                    </div>
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-4">About Stahealth Specialist Hospital</h2>
+                        <p class="mb-4">
+                            Founded on the principle of providing accessible, high-quality healthcare to the families of Jos, Stahealth Specialist Hospital is more than just a clinic—we are a community partner. Our mission is to deliver compassionate, evidence-based family medicine that respects the dignity of every patient.
+                        </p>
+                        <p>
+                            We believe in building lasting relationships with our patients, guiding them through every stage of life with a focus on preventive care and holistic well-being.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-20 bg-gray-50 scroll-animate">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">Our Comprehensive Services</h2>
+                    <p class="max-w-2xl mx-auto mt-2">We offer a wide range of services to meet the health needs of your entire family.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Service Card 1 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                        <i data-lucide="stethoscope" class="w-10 h-10 text-teal-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Family Medicine</h3>
+                        <p>Comprehensive primary care for all ages, from infants to seniors. We manage acute illnesses and chronic conditions.</p>
+                    </div>
+                    <!-- Service Card 2 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                        <i data-lucide="shield-check" class="w-10 h-10 text-teal-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Preventive Care</h3>
+                        <p>Stay ahead of health issues with routine check-ups, immunizations, health screenings, and wellness counseling.</p>
+                    </div>
+                    <!-- Service Card 3 -->
+                    <div class="bg-white p-8 rounded-lg shadow-lg hover:shadow-2xl transition-shadow duration-300">
+                        <i data-lucide="baby" class="w-10 h-10 text-teal-600 mb-4"></i>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Maternal & Child Health</h3>
+                        <p>Dedicated care for mothers and children, including antenatal services, pediatric check-ups, and immunizations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Our Doctors Section -->
+        <section id="doctors" class="py-20 bg-white scroll-animate">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">Meet Our Dedicated Doctors</h2>
+                    <p class="max-w-2xl mx-auto mt-2">Our compassionate and skilled physicians are here to serve you.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Doctor Card 1 -->
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 text-center">
+                        <!-- IMPORTANT: Replace with actual doctor photos -->
+                        <img src="https://placehold.co/200x200/cccccc/333333" alt="Doctor Photo" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-800">Dr. Adewale Bello</h3>
+                        <p class="text-teal-600 font-medium">Lead Family Physician</p>
+                        <p class="mt-2 text-sm">Dr. Bello is passionate about chronic disease management and preventive medicine, with over 15 years of experience.</p>
+                    </div>
+                    <!-- Doctor Card 2 -->
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 text-center">
+                        <img src="https://placehold.co/200x200/cccccc/333333" alt="Doctor Photo" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-800">Dr. Chidinma Okeke</h3>
+                        <p class="text-teal-600 font-medium">Family Physician</p>
+                        <p class="mt-2 text-sm">Dr. Okeke specializes in pediatric and maternal health, ensuring the well-being of the youngest members of your family.</p>
+                    </div>
+                    <!-- Doctor Card 3 -->
+                    <div class="bg-gray-50 rounded-lg shadow-md p-6 text-center">
+                        <img src="https://placehold.co/200x200/cccccc/333333" alt="Doctor Photo" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-white shadow-lg">
+                        <h3 class="text-xl font-semibold text-gray-800">Dr. Musa Ibrahim</h3>
+                        <p class="text-teal-600 font-medium">Family Physician</p>
+                        <p class="mt-2 text-sm">Dr. Ibrahim focuses on holistic patient care and wellness, with a special interest in geriatric medicine.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Section -->
+        <section class="py-20 bg-teal-600 text-white scroll-animate">
+            <div class="container mx-auto px-6 text-center">
+                 <i data-lucide="quote" class="w-16 h-16 opacity-50 mx-auto mb-4"></i>
+                <blockquote class="max-w-3xl mx-auto">
+                    <p class="text-2xl italic">"The care and attention I received at Stahealth was second to none. The doctors truly listen and you feel like part of a family. I wholeheartedly recommend them to everyone in Jos."</p>
+                    <cite class="block font-semibold mt-6 not-italic">- Maryam J., A Grateful Patient</cite>
+                </blockquote>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-20 bg-white scroll-animate">
+            <div class="container mx-auto px-6">
+                 <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold text-gray-800">Get In Touch</h2>
+                    <p class="max-w-2xl mx-auto mt-2">We're here to help. Reach out to us or visit our hospital.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-gray-800 mb-4">Contact Details</h3>
+                        <div class="space-y-4">
+                            <p class="flex items-center"><i data-lucide="map-pin" class="w-5 h-5 mr-3 text-teal-600"></i>Jos, Plateau State, Nigeria</p>
+                            <p class="flex items-center"><i data-lucide="phone" class="w-5 h-5 mr-3 text-teal-600"></i>08140002080</p>
+                            <p class="flex items-center"><i data-lucide="mail" class="w-5 h-5 mr-3 text-teal-600"></i>stahealthhospital@gmail.com</p>
+                            <p class="flex items-center"><i data-lucide="clock" class="w-5 h-5 mr-3 text-teal-600"></i>Mon - Fri: 8:00 AM - 6:00 PM</p>
+                        </div>
+                    </div>
+                    <div>
+                        <!-- Embedded Google Map -->
+                        <!-- NOTE: Using a general map of Jos. Replace with specific hospital address if available. -->
+                        <div class="rounded-lg shadow-lg overflow-hidden h-64 md:h-full">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125841.00282928571!2d8.81232044815259!3d9.896509539352163!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1053723def0a00b1%3A0x47f5292497675549!2sJos!5e0!3m2!1sen!2sng!4v1668615951631!5m2!1sen!2sng" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; <span id="year"></span> Stahealth Specialist Hospital. All Rights Reserved.</p>
+        </div>
+    </footer>
+    
+    <!-- Appointment Modal -->
+    <div id="appointmentModal" class="modal-overlay fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50 opacity-0 pointer-events-none">
+        <div id="modalContent" class="bg-white rounded-lg shadow-2xl w-full max-w-md p-8 transform scale-95 transition-transform duration-300">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">Book an Appointment</h2>
+                <button id="closeModalBtn" class="text-gray-500 hover:text-gray-800">&times;</button>
+            </div>
+            <form id="appointmentForm">
+                <div class="space-y-4">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-gray-700">Full Name</label>
+                        <input type="text" id="name" name="name" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-teal-500 focus:border-teal-500" required>
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-teal-500 focus:border-teal-500" required>
+                    </div>
+                    <div>
+                        <label for="date" class="block text-sm font-medium text-gray-700">Preferred Date</label>
+                        <input type="date" id="date" name="date" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-teal-500 focus:border-teal-500" required>
+                    </div>
+                    <div>
+                        <label for="message" class="block text-sm font-medium text-gray-700">Reason for Visit (Optional)</label>
+                        <textarea id="message" name="message" rows="3" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-teal-500 focus:border-teal-500"></textarea>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <button type="submit" class="w-full bg-teal-600 text-white font-semibold py-3 px-4 rounded-lg hover:bg-teal-700 transition shadow-sm">
+                        Submit Request
+                    </button>
+                </div>
+            </form>
+            <div id="formSuccessMessage" class="hidden mt-4 text-center p-3 bg-green-100 text-green-800 rounded-md">
+                Thank you! Your appointment request has been sent. We will contact you shortly to confirm.
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize Lucide Icons
+            lucide.createIcons();
+
+            // Set current year in footer
+            document.getElementById('year').textContent = new
+            Date().getFullYear();
+            
+            // --- Mobile Menu ---
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuIcon = document.getElementById('menuIcon');
+            const closeIcon = document.getElementById('closeIcon');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                menuIcon.classList.toggle('hidden');
+                closeIcon.classList.toggle('hidden');
+            });
+            
+            // Close mobile menu when a link is clicked
+            mobileMenu.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
+                }
+            });
+
+            // --- Header Scroll Effect ---
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('py-2');
+                    header.classList.remove('py-3');
+                } else {
+                    header.classList.add('py-3');
+                    header.classList.remove('py-2');
+                }
+            });
+
+            // --- Scroll Animations ---
+            const scrollElements = document.querySelectorAll('.scroll-animate');
+            const elementInView = (el, dividend = 1) => {
+                const elementTop = el.getBoundingClientRect().top;
+                return (
+                    elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend
+                );
+            };
+
+            const displayScrollElement = (element) => {
+                element.classList.add('is-visible');
+            };
+
+            const hideScrollElement = (element) => {
+                element.classList.remove('is-visible');
+            }
+
+            const handleScrollAnimation = () => {
+                scrollElements.forEach((el) => {
+                    if (elementInView(el, 1.25)) {
+                        displayScrollElement(el);
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', () => {
+                handleScrollAnimation();
+            });
+            handleScrollAnimation(); // Trigger on load for elements already in view
+
+
+            // --- Appointment Modal ---
+            const appointmentModal = document.getElementById('appointmentModal');
+            const modalContent = document.getElementById('modalContent');
+            const closeModalBtn = document.getElementById('closeModalBtn');
+            const appointmentForm = document.getElementById('appointmentForm');
+            const formSuccessMessage = document.getElementById('formSuccessMessage');
+
+            const openModal = () => {
+                appointmentModal.classList.remove('opacity-0', 'pointer-events-none');
+                modalContent.classList.remove('scale-95');
+                document.body.style.overflow = 'hidden'; // Prevent background scroll
+            };
+
+            const closeModal = () => {
+                appointmentModal.classList.add('opacity-0');
+                modalContent.classList.add('scale-95');
+                setTimeout(() => {
+                    appointmentModal.classList.add('pointer-events-none');
+                    document.body.style.overflow = 'auto'; // Restore scroll
+                    // Reset form
+                    appointmentForm.reset();
+                    appointmentForm.style.display = 'block';
+                    formSuccessMessage.classList.add('hidden');
+                }, 300);
+            };
+
+            // Buttons to open modal
+            document.getElementById('appointmentBtnHeader').addEventListener('click', openModal);
+            document.getElementById('appointmentBtnMobile').addEventListener('click', openModal);
+            document.getElementById('appointmentBtnHero').addEventListener('click', openModal);
+            
+            // Close modal functionality
+            closeModalBtn.addEventListener('click', closeModal);
+            appointmentModal.addEventListener('click', (e) => {
+                if (e.target === appointmentModal) {
+                    closeModal();
+                }
+            });
+            
+            // Form submission
+            appointmentForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // In a real app, you would send this data to a server.
+                // Here, we'll just show a success message.
+                appointmentForm.style.display = 'none';
+                formSuccessMessage.classList.remove('hidden');
+
+                setTimeout(closeModal, 4000); // Close modal after 4 seconds
+            });
+        });
+    </script>
+</body>
+</html>
+
+
